@@ -3,6 +3,7 @@
   "affiliation": "Universidade Federal de Alagoas\nCampus Arapiraca",
   "url": "https://iurydomingos.github.io",
   "archive": "iuryxiv",
+  "show_archive": false,
   "bio": [
     "I am a mathematician at the Universidade Federal de Alagoas (UFAL), Campus Arapiraca, where I have been a professor since 2022. Since November 2025 I have also coordinated the PROFMAT master’s program in Arapiraca.",
     "I work in differential geometry, mainly on minimal and constant mean curvature surfaces, isometric immersions into homogeneous three-manifolds, Ricci surfaces and free boundary problems.",

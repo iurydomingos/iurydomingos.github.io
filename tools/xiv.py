@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAPERS = ROOT / "papers"
 S = json.loads((ROOT / "site.json").read_text("utf-8"))
 A = S["archive"]
+SHOW = S.get("show_archive", True)   # false em site.json esconde a aba e as paginas do arquivo
 PG = json.loads((ROOT / "pages.json").read_text("utf-8"))
 esc = lambda x: html.escape(str(x), quote=True)
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -58,7 +59,7 @@ def read_all(base):
 
 def page(title, cur, body, up="", math=False, js="", here=None):
     here = "" if cur == "index.html" else (here or cur)
-    tabs = [("index.html", "Home"), ("publications.html", "Publications"), (f"{A}.html", A)] + [(f"{k}.html", v.get("tab", v["title"])) for k, v in PG.items() if not v.get("research")] + [("search.html", "Search")]
+    tabs = [("index.html", "Home"), ("publications.html", "Publications")] + ([(f"{A}.html", A)] if SHOW else []) + [(f"{k}.html", v.get("tab", v["title"])) for k, v in PG.items() if not v.get("research")] + [("search.html", "Search")]
     # angulo na familia associada: 90 (catenoide) na primeira aba, 0 (helicoide) na ultima
     pos = [u for u, _ in tabs].index(cur) if cur in dict(tabs) else 1
     angle = round(90 * (1 - pos / (len(tabs) - 1)), 2)
@@ -152,7 +153,7 @@ def people(ps, k, idx):
 
 def build(a):
     out = Path(a.out).resolve()
-    ms = read_all(Path(a.papers))
+    ms = read_all(Path(a.papers)) if SHOW else []
     if out.exists(): shutil.rmtree(out)
     out.mkdir(parents=True); shutil.copytree(ROOT / "static", out / "static"); (out / "pdf").mkdir()
     if (ROOT / "files").exists(): shutil.copytree(ROOT / "files", out / "files")
@@ -212,7 +213,7 @@ def build(a):
         for d, g in itertools.groupby(ms, day):
             lst += f'<section class="group"><h2 class="day">{datetime.strptime(d, "%Y-%m-%d").strftime("%a, %d %b %Y")}</h2>{"".join(map(entry, g))}</section>'
     else: lst = "<p>No texts have been posted yet.</p>"
-    (out / f"{A}.html").write_text(page(f"{A} — {S['name']}", f"{A}.html", f'<div class="xiv"><h1>{A}</h1>{RULES}{lst}</div>', math=True,
+    if SHOW: (out / f"{A}.html").write_text(page(f"{A} — {S['name']}", f"{A}.html", f'<div class="xiv"><h1>{A}</h1>{RULES}{lst}</div>', math=True,
         js='<script src="static/xiv.js"></script>' if ms else ""), "utf-8")
     for m in ms:
         i, vs = m["id"], m["versions"]; n = len(vs)
@@ -227,7 +228,7 @@ def build(a):
         (d / "index.html").write_text(page(f'[{A}:{i}] {m["title"]}', f"{A}.html",
             f'<div class="xiv"><p><b>{A}:{i}</b></p>{w}<h1>{esc(m["title"])}</h1><p>{authors(m, "../../")}</p>{tmp}<p><a href="../../pdf/{i}v{n}.pdf">PDF</a></p>'
             f'<p class="abs"><b>Abstract.</b> {esc(m["abstract"])}</p><table>{"".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in rows if b)}</table><h2>Submission history</h2><table>{hist}</table></div>', "../../", True, here=f"abs/{i}/"), "utf-8")
-    (out / ".nojekyll").touch(); print(f"OK: {len(pubs)} publicações, {len(ms)} no {A}, em {out}")
+    (out / ".nojekyll").touch(); print(f"OK: {len(pubs)} publicações, {f"{len(ms)} no {A}" if SHOW else f"{A} desabilitado"}, em {out}")
 
 P = argparse.ArgumentParser(description=__doc__); C = P.add_subparsers(required=True)
 c = C.add_parser("new", help="posta um artigo"); c.set_defaults(f=new); c.add_argument("pdf"); c.add_argument("--title", required=True)

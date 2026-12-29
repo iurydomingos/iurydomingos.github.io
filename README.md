@@ -7,6 +7,7 @@ O GitHub gera e publica o site a cada envio para `main`. Na primeira vez, em **S
 - `book.json`: destaque do livro na página inicial e em Publications. A capa é a imagem indicada em `image`.
 - `pages.json`: abas Teaching, Invited Talks, Conferences, Arapiraca e Research projects. Cada item é `["título", "detalhe", "link opcional"]`.
 - `papers/`: um diretório por artigo do iuryxiv.
+- `site.json`, campo `show_archive`: `false` esconde a aba iuryxiv e suas páginas; `true` mostra de novo. Os ângulos das superfícies se ajustam sozinhos ao número de abas.
 - `files/cv.pdf`: seu CV. Para trocar, substitua o arquivo.
 
 Para mudar o nome do arquivo, altere `archive` em `site.json`. Faça isso antes de postar o primeiro artigo.
