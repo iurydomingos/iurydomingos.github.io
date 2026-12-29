@@ -80,7 +80,7 @@ def page(title, cur, body, up="", math=False, js="", here=None):
 <body><header class="band"><canvas id="surface" data-angle="{angle}" aria-hidden="true"></canvas><script src="{up}static/surface.js"></script><div class="wrap">
 <div class="id"><a class="name" href="{up}index.html">{esc(S["name"])}</a><p class="aff">{esc(S["affiliation"]).replace(chr(10), "<br>")}</p></div></div></header>
 <div class="menu"><div class="wrap"><nav>{nav}</nav>{sub}</div></div>
-<div class="wrap"><main>{body}</main><footer>{esc(S["name"])}. {A} is a personal archive. It is not peer reviewed and is not affiliated with arXiv.</footer></div>{js}</body></html>'''
+<div class="wrap"><main>{body}</main><footer>© {datetime.now().year} {esc(S["name"])}. All rights reserved.</footer></div>{js}</body></html>'''
 
 def pub(p):
     L = []
@@ -164,7 +164,7 @@ def build(a):
     pre, art = [p for p in pubs if not p.get("journal")], [p for p in pubs if p.get("journal")]
     latest = "".join(f'<li><a href="abs/{m["id"]}/index.html">{esc(m["title"])}</a><br>{A}:{m["id"]}</li>' for m in ms[:5])
     (out / "index.html").write_text(page(S["name"], "index.html",
-        f'<div class="intro"><div class="bio">{"".join(f"<p>{esc(b)}</p>" for b in S["bio"])}<!--papers--></div><aside><img src="static/img/iury.jpg" width="330" height="440" alt="Portrait of {esc(S["name"])}"><dl class="contact">{c}</dl></aside></div><!--cut--><h2>New book</h2>' + book(True) + '<h2>Recent papers</h2><ul class="pubs">'
+        f'<div class="intro"><div class="bio">{"".join(f"<p>{esc(b)}</p>" for b in S["bio"])}<!--papers--></div><aside><img src="static/img/iury.jpg" width="330" height="330" alt="Portrait of {esc(S["name"])}"><dl class="contact">{c}</dl></aside></div><!--cut--><h2>New book</h2>' + book(True) + '<h2>Recent papers</h2><ul class="pubs">'
         + "".join(map(pub, (pre + art)[:6])) + '</ul><p><a href="publications.html">All publications</a></p>'
         + (f'<h2>{A}</h2><ul class="pubs">{latest}</ul><p><a href="{A}.html">All entries</a></p>' if ms else ""), math=bool(ms)), "utf-8")
     h = (out / "index.html").read_text("utf-8"); a, b = h.split("<!--cut-->"); i = b.index("</main>")
