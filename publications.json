@@ -1,0 +1,16 @@
+[
+ {"year": 2026, "title": "Overdetermined equations and support functions on the hyperbolic and de Sitter planes", "authors": "Márcio Batista, Iury Domingos", "arxiv": "2609.13992"},
+ {"year": 2026, "title": "On umbilical real hypersurfaces of products of complex space forms", "authors": "Iury Domingos, Ranilze da Silva, Alexandre de Sousa, Feliciano Vitório", "arxiv": "2603.24352"},
+ {"year": 2025, "title": "A Liouville–Weierstrass correspondence for spacelike and timelike minimal surfaces in 𝕃³", "authors": "Adriana A. Cintra, Iury Domingos, Irene I. Onnis", "arxiv": "2512.24908"},
+ {"year": 2026, "title": "G-translating solitons of the mean curvature flow", "authors": "Iury Domingos, Felippe Guimarães, Márcio Santos", "status": "Forthcoming"},
+ {"year": 2026, "title": "Spherical Ricci tori with rotational symmetry", "authors": "Iury Domingos, Irene I. Onnis", "arxiv": "2601.03096", "journal": "J. Math. Anal. Appl. 564 (2026), no. 2, 130898", "doi": "10.1016/j.jmaa.2026.130898"},
+ {"year": 2026, "title": "The Bour’s theorem for invariant surfaces in three-manifolds", "authors": "Iury Domingos, Irene I. Onnis, Paola Piu", "arxiv": "2306.03837", "journal": "Results Math. 81 (2026), no. 3, 57", "doi": "10.1007/s00025-026-02615-6"},
+ {"year": 2025, "title": "A σ-homothetic uniqueness of the critical catenoid", "authors": "Iury Domingos, Roney Santos, Feliciano Vitório", "arxiv": "2302.08267", "journal": "Bull. Braz. Math. Soc. (N.S.) 56 (2025), no. 2, 33", "doi": "10.1007/s00574-025-00455-6"},
+ {"year": 2025, "title": "Ruled Ricci surfaces and curves of constant torsion", "authors": "Alcides de Carvalho, Iury Domingos, Roney Santos", "arxiv": "2405.04255", "journal": "Ann. Global Anal. Geom. 67 (2025), no. 2, 13", "doi": "10.1007/s10455-025-09991-2"},
+ {"year": 2024, "title": "Rotational Ricci surfaces", "authors": "Iury Domingos, Roney Santos, Feliciano Vitório", "arxiv": "2306.12307", "journal": "Ann. Mat. Pura Appl. (4) 203 (2024), no. 5, 2075–2093", "doi": "10.1007/s10231-024-01436-0"},
+ {"year": 2023, "title": "Aspects of mean curvature flow solitons in warped products", "authors": "Iury Domingos, Márcio Santos", "journal": "Results Math. 78 (2023), no. 5, 191", "doi": "10.1007/s00025-023-01969-5"},
+ {"year": 2023, "title": "A note on free boundary hypersurfaces in space form balls", "authors": "Iury Domingos, Roney Santos, Feliciano Vitório", "arxiv": "2105.11264", "journal": "Arch. Math. 121 (2023), no. 2, 197–209", "doi": "10.1007/s00013-023-01877-8"},
+ {"year": 2023, "title": "Minimal Kähler submanifolds in product of space forms", "authors": "Alcides de Carvalho, Iury Domingos", "arxiv": "2108.03970", "journal": "Forum Math. (2023)", "doi": "10.1515/forum-2022-0321"},
+ {"year": 2023, "title": "Constant mean curvature isometric immersions into 𝕊²×ℝ and ℍ²×ℝ and related results", "authors": "Benoît Daniel, Iury Domingos, Feliciano Vitório", "arxiv": "1911.12630", "journal": "Ann. Inst. Fourier 73 (2023), no. 1, 203–249", "doi": "10.5802/aif.3521"},
+ {"year": 2022, "title": "The Gauss map of minimal surfaces in 𝕊²×ℝ", "authors": "Iury Domingos", "arxiv": "2006.09995", "journal": "Partial Differ. Equ. Appl. 3 (2022), no. 3, 40", "doi": "10.1007/s42985-022-00174-3"}
+]

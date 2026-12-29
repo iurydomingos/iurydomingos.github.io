@@ -1,0 +1,21 @@
+{
+ "title": "An introduction to Ricci surfaces",
+ "authors": "Alcides de Carvalho, Iury Domingos, Roney Santos",
+ "series": "IMPA Press, IMPA Lecture Notes Series, 22EGD-01, 2026",
+ "text": [
+  "Every minimal surface in three-dimensional Euclidean space has a Gauss curvature K that satisfies the Ricci condition, K ΔK − |∇K|² = 4K³. This condition depends on the metric alone. A Ricci surface is any surface that satisfies it, so the book studies minimal surfaces from the inside, without looking at how they sit in space.",
+  "It starts with basic surface geometry, moves on to rotational and ruled Ricci surfaces, and closes with recent results and directions for research. Readers need only basic analysis in ℝⁿ.",
+  "We wrote it for a mini-course that Alcides de Carvalho and I taught at the XXII Escola de Geometria Diferencial, in Teresina, in July 2026."
+ ],
+ "image": "static/img/book.webp",
+ "links": [
+  [
+   "Read the book (PDF)",
+   "https://impa.br/wp-content/uploads/2026/09/22EGD_01_An_introduction_to_Ricci_surfaces_14-09-2026.pdf"
+  ],
+  [
+   "IMPA Lecture Notes Series",
+   "https://impa.br/publisher/impa-lecture-notes-series/?lang=en"
+  ]
+ ]
+}
