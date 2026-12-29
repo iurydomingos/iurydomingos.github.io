@@ -164,7 +164,7 @@ def build(a):
     pre, art = [p for p in pubs if not p.get("journal")], [p for p in pubs if p.get("journal")]
     latest = "".join(f'<li><a href="abs/{m["id"]}/index.html">{esc(m["title"])}</a><br>{A}:{m["id"]}</li>' for m in ms[:5])
     (out / "index.html").write_text(page(S["name"], "index.html",
-        f'<div class="intro"><div class="bio">{"".join(f"<p>{esc(b)}</p>" for b in S["bio"])}<!--papers--></div><aside><img src="static/img/iury.jpg" width="220" height="220" alt="Portrait of {esc(S["name"])}"><dl class="contact">{c}</dl></aside></div><!--cut--><h2>New book</h2>' + book(True) + '<h2>Recent papers</h2><ul class="pubs">'
+        f'<div class="intro"><div class="bio">{"".join(f"<p>{esc(b)}</p>" for b in S["bio"])}<!--papers--></div><aside><img src="static/img/iury.jpg" width="330" height="440" alt="Portrait of {esc(S["name"])}"><dl class="contact">{c}</dl></aside></div><!--cut--><h2>New book</h2>' + book(True) + '<h2>Recent papers</h2><ul class="pubs">'
         + "".join(map(pub, (pre + art)[:6])) + '</ul><p><a href="publications.html">All publications</a></p>'
         + (f'<h2>{A}</h2><ul class="pubs">{latest}</ul><p><a href="{A}.html">All entries</a></p>' if ms else ""), math=bool(ms)), "utf-8")
     h = (out / "index.html").read_text("utf-8"); a, b = h.split("<!--cut-->"); i = b.index("</main>")
